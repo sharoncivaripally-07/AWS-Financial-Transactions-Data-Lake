@@ -3,16 +3,14 @@ import pandas as pd
 import logging
 from pathlib import Path
 
-# 1. Find the main project folder
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+from src.config import (
+    INPUT_FILE,
+    PROCESSED_DATA_FOLDER,
+    LOG_FOLDER,
+    LOG_FILE,
+)
 
-# 2. Define input, output, and log locations
-INPUT_FILE = PROJECT_ROOT / "data" / "raw" / "financial_transactions.csv"
-OUTPUT_FOLDER = PROJECT_ROOT / "data" / "processed"
-LOG_FOLDER = PROJECT_ROOT / "logs"
-LOG_FILE = LOG_FOLDER / "pipeline.log"
-
-# 3. Configure pipeline logging
+# Configure pipeline logging
 logger = logging.getLogger("financial_transactions_pipeline")
 
 
@@ -108,7 +106,9 @@ def remove_duplicates(df):
     return duplicates
 
 
-def save_clean_transactions(df, output_folder=OUTPUT_FOLDER):
+def save_clean_transactions(
+    df, output_folder=PROCESSED_DATA_FOLDER
+):
     """Save valid transactions as a Parquet file."""
     output_folder.mkdir(parents=True, exist_ok=True)
 
@@ -120,7 +120,9 @@ def save_clean_transactions(df, output_folder=OUTPUT_FOLDER):
     logger.info("Clean transactions saved successfully.")
 
 
-def save_rejected_transactions(df, output_folder=OUTPUT_FOLDER):
+def save_rejected_transactions(
+    df, output_folder=PROCESSED_DATA_FOLDER
+):
     """Save rejected transactions as a CSV file."""
     output_folder.mkdir(parents=True, exist_ok=True)
 
@@ -168,4 +170,3 @@ def run_pipeline():
 
 if __name__ == "__main__":
     run_pipeline()
-
