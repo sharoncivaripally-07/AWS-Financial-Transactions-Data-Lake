@@ -40,9 +40,40 @@ def configure_logging():
 
 def read_transactions(input_file=INPUT_FILE):
     """Read financial transactions from the CSV file."""
+
     print("Reading financial transactions...")
 
+    if not Path(input_file).is_file():
+        raise FileNotFoundError(
+            f"Input file not found: {input_file}"
+        )
+
     df = pd.read_csv(input_file)
+
+    required_columns = {
+        "transaction_id",
+        "customer_id",
+        "account_id",
+        "transaction_timestamp",
+        "amount",
+        "currency",
+        "transaction_type",
+        "merchant_category",
+        "merchant_name",
+        "city",
+        "country",
+        "payment_method",
+        "status",
+        "fraud_flag",
+    }
+
+    missing_columns = required_columns.difference(df.columns)
+
+    if missing_columns:
+        raise ValueError(
+            f"Input file is missing required columns: "
+            f"{', '.join(sorted(missing_columns))}"
+        )
 
     print(f"Total records received: {len(df)}")
     logger.info("Total records received: %s", len(df))

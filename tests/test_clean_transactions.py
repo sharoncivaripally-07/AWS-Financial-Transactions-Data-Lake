@@ -1,11 +1,12 @@
 
 import pandas as pd
+import pytest
 
 from src.transformation.clean_transactions import (
     validate_transactions,
     remove_duplicates,
+    read_transactions,
 )
-
 
 def create_test_data():
     """Create sample transaction records for testing."""
@@ -48,3 +49,28 @@ def test_duplicate_transaction_id_is_detected():
 
     assert duplicates.tolist() == [False, False, True]
 
+def test_missing_input_file_is_detected(tmp_path):
+    missing_file = tmp_path / "missing_file.csv"
+
+    with pytest.raises(FileNotFoundError, match="Input file not found"):
+        read_transactions(missing_file)
+
+def test_empty_input_file_is_detected(tmp_path):
+    empty_file = tmp_path / "empty_transactions.csv"
+    empty_file.write_text("")
+
+    with pytest.raises(pd.errors.EmptyDataError):
+        read_transactions(empty_file)     
+
+def test_missing_required_columns_are_detected(tmp_path):
+    invalid_file = tmp_path / "invalid_transactions.csv"
+
+    df = pd.DataFrame({
+        "transaction_id": ["T001"],
+        "amount": [100]
+    })
+
+    df.to_csv(invalid_file, index=False)
+
+    with pytest.raises(ValueError, match="missing required columns"):
+        read_transactions(invalid_file)           
