@@ -129,3 +129,47 @@ python3 src/transformation/clean_transactions.py
 **Sharon Civaripally**
 
 Data Engineer | Python | SQL | AWS | ETL | Data Pipelines
+
+
+## AWS Cloud Implementation
+
+This project includes an AWS-based financial transactions data lake implementation.
+
+### AWS Services Used
+
+- **Amazon S3:** Stores raw financial transaction data.
+- **AWS Glue:** Crawls the raw CSV data and discovers its schema.
+- **AWS Glue Data Catalog:** Stores the database and table metadata.
+- **Amazon Athena:** Runs SQL queries directly against transaction data stored in S3.
+
+### Data Lake Structure
+
+```text
+Amazon S3
+└── sharon-financial-transactions-data-lake-2026
+    ├── raw/
+    │   └── financial_transactions.csv
+    ├── processed/
+    └── rejected/
+```
+
+### Athena SQL Analysis
+
+Five SQL queries were executed successfully using Amazon Athena:
+
+1. Total transaction count: 1,000
+2. Total transaction amount: $42,145.59
+3. Transaction analysis by type
+4. Transaction analysis by status
+5. Fraud flag analysis: 15 flagged transactions
+
+### AWS Data Discovery
+
+AWS Glue crawler successfully discovered the raw CSV dataset and created a table in the `financial_transactions_db` database.
+
+The resulting Glue table contains 14 columns.
+
+### Project Outcome
+
+Successfully integrated Amazon S3, AWS Glue, and Amazon Athena to demonstrate cloud-based data storage, metadata discovery, and SQL analytics.
+
