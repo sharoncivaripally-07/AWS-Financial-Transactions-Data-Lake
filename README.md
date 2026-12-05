@@ -217,3 +217,20 @@ Athena queries were used to analyze:
 - Amazon Athena
 - SQL
 - Apache Parquet
+
+---
+
+## AWS Project Screenshots
+
+### 1. AWS Glue ETL Job
+![AWS Glue Success](screenshots/aws_glue_success.png)
+
+### 2. Amazon S3 Data Lake
+![Amazon S3 Storage](screenshots/aws_s3_data_lake.png)
+
+### 3. Amazon Athena Query Results
+![Athena Query Results](screenshots/aws_athena_query_results.png)
+
+## AWS Architecture
+
+See the complete [AWS Architecture Diagram](architecture/aws_architecture.md).
