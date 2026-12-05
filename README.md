@@ -173,3 +173,47 @@ The resulting Glue table contains 14 columns.
 
 Successfully integrated Amazon S3, AWS Glue, and Amazon Athena to demonstrate cloud-based data storage, metadata discovery, and SQL analytics.
 
+## AWS Cloud Implementation
+
+This project was extended into an AWS-based financial transactions data lake using Amazon S3, AWS Glue, and Amazon Athena.
+
+### AWS Architecture and Workflow
+
+1. **Amazon S3:** Stored raw financial transaction CSV data in the `raw/` folder.
+2. **AWS Glue Data Catalog:** Created the `financial_transactions_db` database.
+3. **AWS Glue Crawler:** Crawled the raw CSV data and created the `raw` table.
+4. **AWS Glue Studio:** Built a visual ETL job to read CSV data, transform it, and convert it into Parquet format.
+5. **Amazon S3:** Stored processed Parquet output in the `processed/` folder.
+6. **AWS Glue Crawler:** Created the `processed_processed` table for the Parquet dataset.
+7. **Amazon Athena:** Executed SQL queries against the raw and processed datasets.
+
+### Data Validation Results
+
+| Validation | Result |
+|---|---:|
+| Raw CSV records | 1,000 |
+| Processed Parquet records | 1,000 |
+| Null transaction IDs | 0 |
+| Duplicate transaction IDs | 0 |
+| Invalid amounts | 0 |
+| Zero amounts | 0 |
+| Negative amounts | 36 (refund transactions) |
+
+### Business Analytics
+
+Athena queries were used to analyze:
+
+- Transaction volumes and amounts by transaction type.
+- Fraud-flagged versus non-flagged transactions.
+- Transaction status distribution (settled, pending, reversed).
+- Data quality and record reconciliation.
+
+### AWS Services and Technologies
+
+- Amazon S3
+- AWS Glue Studio
+- AWS Glue Crawlers
+- AWS Glue Data Catalog
+- Amazon Athena
+- SQL
+- Apache Parquet
